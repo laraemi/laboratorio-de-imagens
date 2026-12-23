@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bloqueia qualquer envio para fora: a foto fica no aparelho. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Laboratório de imagens: filtros de visão computacional</title>
+  <meta name="description" content="Aplique filtros de visão computacional em uma foto e veja a conta feita em cada pixel, direto no navegador.">
+  <meta name="theme-color" content="#22262b">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#palco">Pular para a imagem</a>
+
+  <header class="topo">
+    <div>
+      <h1>Laboratório de imagens</h1>
+      <p>Escolha um filtro e toque na foto para ver a conta feita naquele pixel.</p>
+    </div>
+    <div class="acoes">
+      <input type="file" id="arquivo" accept="image/*" class="so-leitor" tabindex="-1" aria-hidden="true">
+      <button type="button" id="abrir" class="botao principal">Abrir foto</button>
+      <button type="button" id="baixar" class="botao">Baixar resultado</button>
+    </div>
+  </header>
+
+  <noscript><p class="aviso">Este projeto precisa do JavaScript ligado para funcionar.</p></noscript>
+  <p id="aviso" class="aviso" role="alert" hidden></p>
+
+  <main class="bancada">
+    <fieldset class="filtros">
+      <legend>Filtros</legend>
+      <div id="filtros" class="lista-filtros"></div>
+    </fieldset>
+
+    <section class="palco" id="palco" tabindex="-1" aria-label="Imagem">
+      <div class="quadro" id="quadro">
+        <canvas id="tela-original" role="img" aria-label="Foto original"></canvas>
+        <canvas id="tela-resultado" role="img" aria-label="Foto com o filtro"></canvas>
+        <div class="divisa" id="divisa" aria-hidden="true"></div>
+        <div class="mira" id="mira" aria-hidden="true"></div>
+      </div>
+      <div class="comparar">
+        <label for="comparar">Comparar</label>
+        <span aria-hidden="true">Original</span>
+        <input type="range" id="comparar" min="0" max="100" value="35">
+        <span aria-hidden="true">Filtro</span>
+      </div>
+      <fieldset class="exemplos">
+        <legend>Imagens de exemplo</legend>
+        <div id="exemplos"></div>
+      </fieldset>
+      <p class="privacidade">Sua foto não sai do aparelho. Você também pode arrastar ou colar uma imagem aqui.</p>
+    </section>
+
+    <div class="painel">
+      <section aria-labelledby="nome-filtro">
+        <h2 id="nome-filtro"></h2>
+        <p id="texto-filtro"></p>
+        <p id="uso-filtro" class="discreto"></p>
+        <div id="controles" class="controles"></div>
+      </section>
+
+      <section aria-labelledby="titulo-pixel">
+        <h2 id="titulo-pixel">A conta neste pixel</h2>
+        <div class="posicao">
+          <label>Coluna <input type="range" id="coluna" min="0" value="0"><output for="coluna" id="valor-coluna"></output></label>
+          <label>Linha <input type="range" id="linha" min="0" value="0"><output for="linha" id="valor-linha"></output></label>
+        </div>
+        <fieldset id="canais" class="canais">
+          <legend>Canal de cor</legend>
+        </fieldset>
+        <div id="grades" class="grades"></div>
+        <p id="legenda-grade" class="discreto">Em cima, o tom do pixel. Embaixo, o peso dele: <span class="mais">azul soma</span> e <span class="menos">laranja subtrai</span>.</p>
+        <dl id="passos" class="passos"></dl>
+        <p class="resultado"><span id="amostra" class="amostra" aria-hidden="true"></span><span>Resultado <strong id="tom"></strong></span></p>
+        <p id="leitura" class="so-leitor" role="status"></p>
+      </section>
+
+      <section aria-labelledby="titulo-tons">
+        <h2 id="titulo-tons">Tons da imagem</h2>
+        <p class="discreto">Do preto, à esquerda, ao branco, à direita. Cada gráfico usa a própria altura máxima.</p>
+        <div id="histogramas" class="histogramas"></div>
+        <details>
+          <summary>Ver em tabela</summary>
+          <table class="tabela">
+            <thead><tr><th scope="col">Tons</th><th scope="col">Original</th><th scope="col">Filtro</th></tr></thead>
+            <tbody id="tabela-tons"></tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
