@@ -1,0 +1,21 @@
+# Dependências (o projeto não usa nenhuma, mas fica prevenido)
+node_modules/
+
+# Senhas e configurações locais
+.env
+.env.*
+!.env.example
+
+# Registros e arquivos temporários
+*.log
+coverage/
+dist/
+.cache/
+
+# Editor e sistema
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

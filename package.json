@@ -1,0 +1,14 @@
+{
+  "name": "laboratorio-de-imagens",
+  "version": "1.0.0",
+  "description": "Filtros de visão computacional no navegador, com a conta de cada pixel à mostra.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
